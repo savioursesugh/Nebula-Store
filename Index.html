@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nebula Store - The Future of Apps</title>
+<style>
+body {font-family: 'Segoe UI'; margin:0; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; min-height:100vh}
+.header {padding:20px; text-align:center; background:rgba(0,0,0,0.2)}
+.search {width:60%; padding:12px; border-radius:25px; border:none; font-size:16px}
+.grid {display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; padding:30px}
+.card {background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); padding:20px; border-radius:15px; border:1px solid rgba(255,255,255,0.2)}
+.card:hover {transform:translateY(-5px); transition:0.3s}
+.rating {color:#ffd700}
+.dna {font-size:12px; background:rgba(0,0,0,0.3); padding:8px; border-radius:8px; margin-top:10px}
+button {background:#fff; color:#667eea; border:none; padding:10px 20px; border-radius:20px; cursor:pointer; font-weight:bold; margin:5px}
+button:hover {opacity:0.9}
+.ai-box {background:rgba(0,0,0,0.3); padding:20px; margin:20px; border-radius:15px; text-align:center}
+input.ai {width:70%; padding:12px; border-radius:20px; border:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🌌 Nebula Store</h1>
+  <p>The Play Store, but from 2030</p>
+  <input class="search" placeholder="Search apps...">
+</div>
+
+<div class="ai-box">
+  <h3>🧠 AI App Psychic</h3>
+  <p>Tell me your problem, I’ll find the perfect app</p>
+  <input class="ai" id="problem" placeholder="Ex: I forget passwords all the time">
+  <button onclick="findApps()">Find Apps</button>
+  <div id="ai-result"></div>
+</div>
+
+<div class="grid">
+{% for app in apps %}
+<div class="card">
+  <h3>{{app.name}}</h3>
+  <p>{{app.desc}}</p>
+  <div class="rating">⭐ {{app.rating}} • {{app.downloads}} downloads</div>
+  <div class="dna">
+    <b>App DNA:</b><br>
+    🔋 Battery: {{app.dna.battery}} | 
+    🔒 Data: {{app.dna.data}} | 
+    ⚡ Speed: {{app.dna.speed}}
+  </div>
+  <br>
+  <button onclick="tryApp('{{app.name}}', '{{app.demo}}')">⚡ Try Now - No Install</button>
+  <button onclick="alert('Install {{app.name}}')">Install</button>
+</div>
+{% endfor %}
+</div>
+
+<script>
+function tryApp(name, demo){
+  alert('🚀 Opening ' + name + ' LIVE demo for 60s...\\n\\nIn real version this opens the actual app in browser!');
+}
+
+function findApps(){
+  const problem = document.getElementById('problem').value;
+  if(!problem) return;
+  document.getElementById('ai-result').innerHTML = 
+    '<br><b>AI Match:</b> Based on "'+problem+'" → 1. PasswordVault Pro 2. BioLock 3. PassGen AI<br><small>Reason: You need security + zero setup</small>';
+}
+</script>
+</body>
+    </html>
